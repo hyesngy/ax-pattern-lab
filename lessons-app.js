@@ -183,7 +183,7 @@
     const heading = node('div', 'section-head');
     const headingCopy = node('div');
     headingCopy.append(node('span', 'eyebrow', 'Learning Journey'), node('h2', '', '주차별 학습'));
-    heading.append(headingCopy, node('p', '', '1~7주차 자료를 순서대로 살펴보세요. 8주차에는 기말고사 대비 복습을 이어서 진행합니다.'));
+    heading.append(headingCopy, node('p', '', '1~7주차 자료를 순서대로 살펴보세요. 8주차에는 1~7주차를 모아 기말고사 대비 모의시험을 풉니다.'));
     const grid = node('div', 'week-grid');
     lessons.forEach(lesson => grid.append(lessonCard(lesson)));
     course.append(heading, grid);

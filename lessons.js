@@ -1533,6 +1533,292 @@ window.AX_LESSONS = [
       "패턴 반박 토론에서는 AI가 고른 패턴을 바로 받아들이지 말고, 무엇이 바뀌는지와 언제 바뀌는지로 반박해 보세요.",
       "수업 후반에는 추가 연습의 종합설계 연습에서 스마트 카페 주문 시스템을 설계합니다."
     ]
+  },
+  {
+    "id": "final-review",
+    "week": 8,
+    "title": "겉모양 말고 근거로 고르기",
+    "topic": "기말 대비 · 1~7주차 종합",
+    "planned": true,
+    "colors": [
+      "#FFD1A7",
+      "#A7E3D0"
+    ],
+    "goals": [
+      "1~7주차 내용을 시험 형태로 다시 풀고, 틀린 문제는 정답보다 판단 근거를 고친다.",
+      "메서드 개수나 new의 위치 같은 겉모양 대신 판단 기준으로 패턴을 고른다.",
+      "패턴을 쓰지 않는 편이 나은 경우도 근거를 대고 고른다."
+    ],
+    "concepts": [
+      "무엇이 바뀌는가: 알고리즘 전체인지, 고정된 순서 속 한 단계인지, 같은 요청에 대한 반응인지, 덧붙는 책임인지, 함께 쓰이는 제품군인지 먼저 적는다.",
+      "실행 중에 바뀌는가: 이미 만든 객체의 동작을 바꿔야 하면 위임(Strategy, State)을, 클래스를 정할 때 고정해도 되면 상속(Template Method, Factory Method)을 검토한다.",
+      "누가 바꾸는가: 바깥 코드가 골라 넣으면 Strategy, 객체가 스스로 다음 상태로 넘어가면 State다.",
+      "생성 결정이 어디에 있는가: 하위 클래스의 재정의에 맡기면 Factory Method, 주입한 팩토리 객체가 제품군을 만들면 Abstract Factory다. 팩토리를 고르는 switch는 조립 코드다.",
+      "바뀌는 것이 값뿐이거나 적용 순서가 결과를 바꾸지 않으면, 목록·enum·값 객체로 충분한 경우가 많다."
+    ],
+    "challenge": "온라인 강의 플랫폼의 요구사항입니다. 요구사항마다 \"무엇이 바뀌는가 / 실행 중에 바뀌는가 / 누가 바꾸는가\"를 적고, 어울리는 패턴을 고르세요. 패턴이 필요 없다고 판단하면 그 이유를 쓰세요.\n\n1) 강의는 준비 중 → 공개 → 종료로 바뀌고, 상태마다 수강 신청 허용 여부가 다르다.\n2) 결제할 때 할인 방식을 쿠폰, 학생 할인, 할인 없음 중에서 고르고, 결제 직전까지 바꿀 수 있다.\n3) 결제가 끝나면 영수증 발송과 포인트 적립이 일어나고, 나중에 알림 대상이 늘 수 있다.\n4) 수강료에서 얼리버드 -5,000원, 재수강 -3,000원 같은 정액 할인을 원하는 만큼 뺀다.\n5) 다크 모드와 라이트 모드에서 버튼·카드의 애니메이션과 터치 처리가 다르고, 두 모드의 부품이 섞이면 안 된다.",
+    "hints": [
+      "요구사항마다 \"바뀌는 것\"을 명사 하나로 적어 보세요. 알고리즘인가요, 상태인가요, 알림 대상인가요, 값인가요, 부품 세트인가요?",
+      "2번과 1번은 둘 다 객체를 바꿔 끼우지만, 누가 바꾸는지가 다릅니다. 4번은 할인을 빼는 순서를 바꿔도 결과가 같은지 계산해 보세요.",
+      "1 State, 2 Strategy, 3 Observer, 5 Abstract Factory를 검토할 수 있습니다. 4는 값만 다르고 순서도 상관없으니 할인 목록의 합으로 충분합니다. 만약 \"10% 할인 후 정액 할인\"처럼 순서가 결과를 바꾸면 그때 다시 검토하세요."
+    ],
+    "prompts": [
+      {
+        "label": "튜티별 모의 문제 (Claude)",
+        "text": "설계패턴 기말고사 대비를 하고 있어. 아래는 학습 사이트에서 내보낸 내 학습 기록(퀴즈 오답, 막힌 지점, 남은 의문)이야. 1~7주차 범위에서 나에게 맞는 모의 문제를 다섯 개 만들어 줘. 오답을 그대로 다시 묻지 말고 같은 개념을 다른 상황에서 판단하게 해 줘. 하나는 \"패턴을 쓰지 않는 편이 낫다\"가 정답인 문제로 넣어 줘. 문제와 정답을 분리하고, 내가 먼저 풀 수 있게 정답과 해설은 맨 아래에 따로 적어 줘."
+      },
+      {
+        "label": "오답에 힌트만 받기 (Claude)",
+        "text": "설계패턴 모의 문제에서 틀린 문제와 내가 고른 답, 그때 생각한 이유를 붙일게. 정답은 말하지 말고, \"무엇이 바뀌는가 / 실행 중에 바뀌는가 / 누가 바꾸는가 / 생성 결정이 상속인가 주입인가\" 가운데 내가 놓친 기준을 묻는 질문을 하나만 해 줘. 내가 다시 답하면 그다음 힌트를 줘."
+      },
+      {
+        "label": "Gemini 교차 검토",
+        "text": "Claude가 만든 설계패턴 모의 문제와 정답을 붙일게. Claude의 정답을 보지 말고 먼저 직접 풀어 본 뒤, 정답이 두 개로 읽히거나 조건이 부족한 문항, 해설이 틀렸거나 과장된 문항, 코드의 예상 출력이 실제와 다를 수 있는 문항을 찾아 줘. 문항마다 동의 / 반대 / 보완으로 표시하고 근거를 써 줘."
+      },
+      {
+        "label": "NotebookLM 근거 판정",
+        "text": "(출처: 1~7주차 패턴의 공개 설명 문서) Claude와 Gemini가 다르게 판단한 쟁점을 붙일게. 쟁점마다 출처를 근거로 \"자료에 근거 있음 / 자료와 다름 / 자료 밖\" 중 하나로 판정하고, 근거가 된 부분을 짧게 인용해 줘. 출처에 없는 내용은 지어내지 말고 \"자료 밖\"이라고 해 줘."
+      }
+    ],
+    "examples": [
+      {
+        "title": "결제와 알림: Strategy와 Observer 함께 추적하기",
+        "description": "할인 방식은 결제 직전에 바꿀 수 있는 전략 객체이고, 결제가 끝나면 등록된 리스너가 알림을 받는다. 리스너를 언제 등록했는지가 출력을 바꾼다.",
+        "className": "CoursePayDemo",
+        "code": "import java.util.ArrayList;\nimport java.util.List;\nimport java.util.function.Consumer;\n\npublic class CoursePayDemo {\n    interface Discount {\n        int apply(int price);\n    }\n\n    static final class Course {\n        private Discount discount = price -> price;\n        private final List<Consumer<Integer>> listeners = new ArrayList<>();\n\n        void setDiscount(Discount discount) { this.discount = discount; }\n        void onPay(Consumer<Integer> listener) { listeners.add(listener); }\n\n        void pay(int price) {\n            int paid = discount.apply(price);\n            listeners.forEach(listener -> listener.accept(paid));\n        }\n    }\n\n    public static void main(String[] args) {\n        Course course = new Course();\n        course.onPay(paid -> System.out.println(\"영수증 \" + paid));\n        course.pay(30000);\n        course.setDiscount(price -> price - 5000);\n        course.onPay(paid -> System.out.println(\"포인트 \" + paid / 100));\n        course.pay(30000);\n    }\n}",
+        "expectedOutput": "영수증 30000\n영수증 25000\n포인트 250\n"
+      },
+      {
+        "title": "실행 취소는 직전 상태 복원",
+        "description": "토글 명령을 세 번 실행하며 매번 직전 상태를 저장한다. 스택에서 꺼내 되돌리면 반대 동작이 아니라 저장해 둔 상태로 돌아간다.",
+        "className": "ToggleUndoDemo",
+        "code": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class ToggleUndoDemo {\n    static final class Light { boolean on; }\n\n    interface Command {\n        void execute();\n        void undo();\n    }\n\n    static final class Toggle implements Command {\n        private final Light light;\n        private boolean previous;\n        Toggle(Light light) { this.light = light; }\n        public void execute() { previous = light.on; light.on = !light.on; }\n        public void undo() { light.on = previous; }\n    }\n\n    public static void main(String[] args) {\n        Light light = new Light();\n        Deque<Command> history = new ArrayDeque<>();\n        for (int i = 0; i < 3; i++) {\n            Command command = new Toggle(light);\n            command.execute();\n            history.push(command);\n        }\n        System.out.println(light.on);\n        history.pop().undo();\n        System.out.println(light.on);\n        history.pop().undo();\n        System.out.println(light.on);\n    }\n}",
+        "expectedOutput": "true\nfalse\ntrue\n"
+      }
+    ],
+    "quiz": [
+      {
+        "id": "fr-uml",
+        "question": "(1주차) 강의는 여러 강의 영상을 갖는다. 강의를 삭제하면 영상도 함께 삭제되고, 영상은 다른 강의와 공유하지 않는다. 알맞은 관계는?",
+        "options": [
+          {
+            "id": "a",
+            "text": "집합: 강의 쪽에 빈 마름모",
+            "explanation": "공유할 수 있는 전체–부분 관계에 쓴다. 이 영상은 공유하지 않고 함께 삭제된다."
+          },
+          {
+            "id": "b",
+            "text": "합성: 강의 쪽에 채운 마름모",
+            "explanation": "배타적으로 소유하고 생명주기를 함께하는 관계다."
+          },
+          {
+            "id": "c",
+            "text": "일반화: 영상이 강의를 상속",
+            "explanation": "영상은 강의의 한 종류가 아니다."
+          },
+          {
+            "id": "d",
+            "text": "합성: 영상 쪽에 채운 마름모",
+            "explanation": "마름모는 전체 쪽, 곧 강의 쪽에 붙는다."
+          }
+        ],
+        "answer": "b"
+      },
+      {
+        "id": "fr-solid",
+        "question": "(2주차) 결제 수단이 늘 때마다 PaymentService의 if-else에 분기를 추가한다. 가장 먼저 걸리는 원칙은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "LSP",
+            "explanation": "하위 타입이 상위 타입을 대체할 수 있는지는 이 상황의 핵심이 아니다."
+          },
+          {
+            "id": "b",
+            "text": "ISP",
+            "explanation": "인터페이스가 너무 큰 문제와는 관계가 없다."
+          },
+          {
+            "id": "c",
+            "text": "OCP",
+            "explanation": "새 결제 수단을 넣을 때마다 기존 코드를 고쳐야 하므로 확장에 닫혀 있다."
+          },
+          {
+            "id": "d",
+            "text": "원칙 위반이 아니다",
+            "explanation": "분기가 계속 늘고 같은 클래스를 반복해서 고치게 된다."
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "fr-state",
+        "question": "(3주차) 강의 상태가 준비 중 → 공개 → 종료로 바뀌고 상태마다 수강 신청 허용 여부가 다르다. 상태 객체가 다음 상태를 정한다. 어울리는 패턴은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Strategy",
+            "explanation": "바깥 코드가 골라 넣는 구조다. 여기서는 객체가 스스로 다음 상태로 넘어간다."
+          },
+          {
+            "id": "b",
+            "text": "State",
+            "explanation": "같은 요청에 상태마다 다르게 반응하고, 상태가 전이를 정한다."
+          },
+          {
+            "id": "c",
+            "text": "Template Method",
+            "explanation": "고정된 순서의 한 단계를 바꾸는 문제가 아니다."
+          },
+          {
+            "id": "d",
+            "text": "Command",
+            "explanation": "요청을 저장하거나 취소하는 요구가 없다."
+          }
+        ],
+        "answer": "b"
+      },
+      {
+        "id": "fr-command",
+        "question": "(4주차) 관리자가 한 \"공지 게시\" 작업을 기록해 두었다가 되돌려야 한다. 어울리는 패턴은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Observer",
+            "explanation": "변경을 알릴 수는 있지만 작업을 기억했다가 되돌리지는 못한다."
+          },
+          {
+            "id": "b",
+            "text": "Strategy",
+            "explanation": "계산 방식을 바꾸는 패턴이다. 실행 취소가 핵심 차이다."
+          },
+          {
+            "id": "c",
+            "text": "Command",
+            "explanation": "요청을 객체로 만들어 저장하고, 직전 상태로 되돌릴 수 있다."
+          },
+          {
+            "id": "d",
+            "text": "Composite",
+            "explanation": "부분과 전체를 같은 방식으로 다루는 문제가 아니다."
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "fr-composite",
+        "question": "(5주차) 폴더 안에 강의와 하위 폴더를 넣고, 폴더의 총 재생 시간을 같은 메서드로 구한다. 어울리는 패턴은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Composite",
+            "explanation": "강의와 폴더를 같은 인터페이스로 다루고, 폴더는 자식의 결과를 모은다."
+          },
+          {
+            "id": "b",
+            "text": "Decorator",
+            "explanation": "한 객체를 감싸 책임을 더하는 구조다. 여러 자식을 모으지 않는다."
+          },
+          {
+            "id": "c",
+            "text": "Abstract Factory",
+            "explanation": "제품군 생성과는 관계가 없다."
+          },
+          {
+            "id": "d",
+            "text": "Observer",
+            "explanation": "알림 대상을 관리하는 문제가 아니다."
+          }
+        ],
+        "answer": "a"
+      },
+      {
+        "id": "fr-template",
+        "question": "(6주차) 영상 처리는 \"업로드 확인 → 변환 → 썸네일 생성 → 게시\" 순서가 고정이고, 변환 단계만 화질별로 다르다. 실행 중에 바꿀 일은 없다. 먼저 검토할 패턴은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Strategy",
+            "explanation": "실행 중 교체 요구가 생기면 검토할 수 있다. 지금은 순서를 지키는 것이 더 중요하다."
+          },
+          {
+            "id": "b",
+            "text": "Factory Method",
+            "explanation": "생성 결정을 맡기는 문제가 아니다."
+          },
+          {
+            "id": "c",
+            "text": "Template Method",
+            "explanation": "final 메서드가 순서를 고정하고, 변환 단계만 하위 클래스가 정한다."
+          },
+          {
+            "id": "d",
+            "text": "State",
+            "explanation": "상태에 따라 반응이 바뀌는 문제가 아니다."
+          }
+        ],
+        "answer": "c"
+      },
+      {
+        "id": "fr-af",
+        "question": "(7주차) 다크 모드와 라이트 모드에서 버튼·입력창·카드의 애니메이션과 터치 처리가 다르고, 두 모드의 부품이 섞이면 안 된다. 먼저 검토할 설계는?",
+        "options": [
+          {
+            "id": "a",
+            "text": "색과 이미지를 담은 값 객체 하나",
+            "explanation": "값만 다를 때 충분하다. 여기서는 부품의 동작이 다르다."
+          },
+          {
+            "id": "b",
+            "text": "Abstract Factory",
+            "explanation": "동작이 다른 제품군을 한 팩토리가 함께 만들어 섞이지 않게 한다."
+          },
+          {
+            "id": "c",
+            "text": "Singleton",
+            "explanation": "인스턴스 수를 제한하는 문제가 아니다."
+          },
+          {
+            "id": "d",
+            "text": "부품마다 모드를 if 문으로 따로 판단",
+            "explanation": "부품마다 따로 판단하면 7주차 출발 코드처럼 섞일 수 있다."
+          }
+        ],
+        "answer": "b"
+      },
+      {
+        "id": "fr-no-pattern",
+        "question": "(종합) 수강료에서 얼리버드 -5,000원, 재수강 -3,000원 같은 정액 할인을 원하는 만큼 뺀다. 빼는 순서는 결과에 영향이 없다. 알맞은 판단은?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Decorator로 할인을 한 겹씩 감싼다",
+            "explanation": "순서가 결과를 바꾸거나 동작이 달라질 때 쓸 만하다. 여기서는 값만 다르다."
+          },
+          {
+            "id": "b",
+            "text": "State로 할인 단계를 전이한다",
+            "explanation": "할인은 객체가 거쳐 가는 상태가 아니다."
+          },
+          {
+            "id": "c",
+            "text": "할인 목록을 두고 합계를 뺀다",
+            "explanation": "값만 다르고 순서도 무관하므로 패턴 없이 충분하다. 목록에서 항목을 빼거나 확인하기도 쉽다."
+          },
+          {
+            "id": "d",
+            "text": "Abstract Factory로 할인 제품군을 만든다",
+            "explanation": "함께 만들어야 하는 제품군이 없다."
+          }
+        ],
+        "answer": "c"
+      }
+    ],
+    "notes": [
+      "8주차는 기말고사 대비 예정 자료입니다. 수업 전에 홈 화면의 \"내 학습 기록 내보내기\"로 기록 파일을 튜터에게 보내 주세요.",
+      "틀린 문제는 정답을 외우기보다 \"무엇이 / 언제 / 누가 바꾸는가\" 중 어떤 기준을 놓쳤는지 적어 두세요.",
+      "패턴을 쓰지 않는 판단도 설계입니다. 바뀌는 것이 값뿐인지, 순서가 결과를 바꾸는지 먼저 확인하세요."
+    ]
   }
 ];
 window.AX_EXTRAS = [
