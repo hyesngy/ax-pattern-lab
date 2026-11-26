@@ -444,3 +444,5 @@ pre.code{white-space:pre;max-width:100%;font-family:ui-monospace,SFMono-Regular,
  .quiz-actions>*{width:100%;justify-content:center}.section,.lesson-main section{scroll-margin-top:20px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+.export-banner .export-actions{margin-top:0;flex-shrink:0}
+@media(max-width:760px){.export-banner .export-actions{margin-top:18px}}

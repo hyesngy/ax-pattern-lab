@@ -183,7 +183,7 @@
     const heading = node('div', 'section-head');
     const headingCopy = node('div');
     headingCopy.append(node('span', 'eyebrow', 'Learning Journey'), node('h2', '', '주차별 학습'));
-    heading.append(headingCopy, node('p', '', '1~6주차 자료를 순서대로 살펴보세요. 7주차에는 Abstract Factory와 패턴 선택을 이어서 다룹니다.'));
+    heading.append(headingCopy, node('p', '', '1~7주차 자료를 순서대로 살펴보세요. 8주차에는 기말고사 대비 복습을 이어서 진행합니다.'));
     const grid = node('div', 'week-grid');
     lessons.forEach(lesson => grid.append(lessonCard(lesson)));
     course.append(heading, grid);
@@ -194,6 +194,18 @@
     reviewText.append(node('h2', '', '앞선 개념을 다시 연결해 볼까요?'), node('p', '', '각 주차에서 배운 내용을 두 문제씩 담았습니다. 먼저 풀고, 해설과 비교한 뒤, 다시 볼 문제만 풀 수 있습니다.'));
     review.append(reviewText, link('누적 복습 8문항 →', 'review/', 'primary'));
     home.append(review);
+
+    const records = node('section', 'review-banner glass export-banner');
+    records.id = 'records';
+    const recordsText = node('div');
+    recordsText.append(node('h2', '', '내 학습 기록 내보내기'), node('p', '', '주차별 설계 메모, 막힌 지점, 퀴즈 오답, 회고를 한 파일로 모읍니다. 이름은 들어가지 않습니다. 튜터에게 보내면 자주 막힌 개념을 모아 복습 문제로 돌려드려요.'));
+    const recordActions = node('div', 'hero-actions export-actions');
+    recordActions.append(
+      button('파일로 저장', () => downloadRecords(), 'primary'),
+      button('텍스트 복사', event => copyText(buildRecords(), event.currentTarget), 'secondary')
+    );
+    records.append(recordsText, recordActions);
+    home.append(records);
 
     const practice = node('section', 'section');
     practice.id = 'extras';
@@ -251,6 +263,59 @@
     hints.append(list, actions);
     challenge.append(hints);
     return challenge;
+  }
+
+  function readReview() {
+    try {
+      return object(JSON.parse(localStorage.getItem('ax-tutoring-review-w1-w4-v1')));
+    } catch {
+      return {};
+    }
+  }
+
+  function buildRecords() {
+    const lines = ['# AX Pattern Lab 학습 기록', '', '내보낸 시각: ' + new Date().toLocaleString('ko-KR'), '이 파일에는 이름이 들어가지 않습니다.', ''];
+    const quote = value => value.trim().split('\n').map(line => '> ' + line).join('\n');
+    for (const lesson of allLessons) {
+      const record = state.lessons[lesson.id];
+      const challenge = challengeFields.filter(([key]) => record.challenge[key].trim());
+      const reflection = reflectionFields.filter(([key]) => record.reflection[key].trim());
+      const wrong = (lesson.quiz || []).filter(question => record.quiz.results[question.id] && record.quiz.results[question.id] !== question.answer);
+      const answeredCount = (lesson.quiz || []).filter(question => record.quiz.results[question.id]).length;
+      if (!record.done && !challenge.length && !reflection.length && !answeredCount && !record.hintsRevealed) continue;
+      lines.push('## ' + (lesson.week ? lesson.week + '주차' : '추가 연습') + ' · ' + lesson.topic, '');
+      lines.push('- 학습 완료: ' + (record.done ? '예' : '아니요'));
+      lines.push('- 열어 본 힌트: ' + record.hintsRevealed + ' / ' + (lesson.hints || []).length + '단계');
+      lines.push('- 퀴즈: ' + answeredCount + '문항 제출, 오답 ' + wrong.length + '문항', '');
+      for (const [key, label] of challenge) lines.push('**' + label + '**', quote(record.challenge[key]), '');
+      for (const question of wrong) {
+        const chosen = question.options.find(option => option.id === record.quiz.results[question.id]);
+        const correct = question.options.find(option => option.id === question.answer);
+        lines.push('**오답** ' + question.question, '- 내가 고른 답: ' + (chosen ? chosen.text : '-'), '- 정답: ' + (correct ? correct.text : '-'), '');
+      }
+      for (const [key, label] of reflection) lines.push('**' + label + '**', quote(record.reflection[key]), '');
+    }
+    const review = readReview();
+    const flagged = Array.isArray(review.flagged) ? review.flagged : [];
+    const reviewNote = typeof review.reflection === 'string' ? review.reflection.trim() : '';
+    if (flagged.length || reviewNote) {
+      lines.push('## 1~4주차 누적 복습', '');
+      if (flagged.length) lines.push('- 다시 볼 문항으로 표시: ' + flagged.join(', '), '');
+      if (reviewNote) lines.push('**복습 회고**', quote(reviewNote), '');
+    }
+    if (lines.length <= 5) lines.push('아직 저장된 기록이 없습니다. 주차별 학습에서 설계 메모나 퀴즈를 먼저 남겨 주세요.');
+    return lines.join('\n');
+  }
+
+  function downloadRecords() {
+    const blob = new Blob([buildRecords()], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = link('', url);
+    anchor.download = 'ax-pattern-lab-기록-' + new Date().toISOString().slice(0, 10) + '.md';
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function copyText(value, trigger) {
